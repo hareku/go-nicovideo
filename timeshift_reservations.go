@@ -12,22 +12,12 @@ import (
 )
 
 type TimeshiftReservation struct {
-	ProgramID string `json:"programId"`
-
-	Program struct {
-		Title    string `json:"title"`
-		Schedule struct {
-			BeginTime time.Time `json:"beginTime,format:'2006-01-02T15:04:05-0700'"`
-			EndTime   time.Time `json:"endTime,format:'2006-01-02T15:04:05-0700'"`
-			OpenTime  time.Time `json:"openTime,format:'2006-01-02T15:04:05-0700'"`
-			Status    string    `json:"status"`
-		} `json:"schedule"`
-	} `json:"program"`
-
-	SocialGroup struct {
-		Name          string `json:"name"`
-		SocialGroupID string `json:"socialGroupId"`
-	} `json:"socialGroup"`
+	ProgramID string    `json:"nicoliveProgramId"`
+	Title     string    `json:"title"`
+	BeginTime time.Time `json:"beginTime,format:unix"`
+	EndTime   time.Time `json:"endTime,format:unix"`
+	OpenTime  time.Time `json:"openTime,format:unix"`
+	Status    string    `json:"status"`
 }
 
 // URL returns the URL of the timeshift reservation.
